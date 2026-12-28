@@ -1,0 +1,411 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SheetProof 本地核验规则 v1",
+  "description": "仅校验结构。引擎另查重复键、列号唯一性、范围、表头、口径与预算。规则可能含私有名称。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "policy_version",
+    "normalization_version",
+    "source",
+    "prohibited",
+    "statistics",
+    "automation"
+  ],
+  "properties": {
+    "policy_version": {
+      "const": 1
+    },
+    "normalization_version": {
+      "const": 1
+    },
+    "source": {
+      "$ref": "#/$defs/area"
+    },
+    "prohibited": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/field"
+      },
+      "minItems": 1,
+      "maxItems": 16384,
+      "uniqueItems": true
+    },
+    "statistics": {
+      "oneOf": [
+        {
+          "const": "off"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "verify"
+          ],
+          "properties": {
+            "verify": {
+              "$ref": "#/$defs/verify"
+            }
+          }
+        }
+      ]
+    },
+    "automation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "require_statistics",
+        "privacy",
+        "report",
+        "budget"
+      ],
+      "properties": {
+        "require_statistics": {
+          "type": "boolean"
+        },
+        "privacy": {
+          "const": "all_supported"
+        },
+        "report": {
+          "const": "safe_summary"
+        },
+        "budget": {
+          "$ref": "#/$defs/budget"
+        }
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "automation": {
+        "properties": {
+          "require_statistics": {
+            "const": true
+          }
+        }
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "statistics": {
+        "type": "object"
+      }
+    }
+  },
+  "$defs": {
+    "column": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16384
+    },
+    "row": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1048576
+    },
+    "area": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sheet_order",
+        "sheet_id",
+        "sheet_name",
+        "state",
+        "header_row",
+        "headers",
+        "data"
+      ],
+      "properties": {
+        "sheet_order": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "sheet_id": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "sheet_name": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "state": {
+          "enum": [
+            "visible",
+            "hidden",
+            "very_hidden"
+          ]
+        },
+        "header_row": {
+          "$ref": "#/$defs/row"
+        },
+        "headers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "column",
+              "title"
+            ],
+            "properties": {
+              "column": {
+                "$ref": "#/$defs/column"
+              },
+              "title": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          },
+          "minItems": 1,
+          "maxItems": 16384,
+          "uniqueItems": true
+        },
+        "data": {
+          "type": "string",
+          "pattern": "^[A-Za-z]{1,3}[1-9][0-9]{0,6}(:[A-Za-z]{1,3}[1-9][0-9]{0,6})?$"
+        }
+      }
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "column",
+        "semantic",
+        "matching",
+        "exclude"
+      ],
+      "properties": {
+        "column": {
+          "$ref": "#/$defs/column"
+        },
+        "semantic": {
+          "enum": [
+            "text",
+            "name",
+            "identifier",
+            "phone",
+            "email"
+          ]
+        },
+        "matching": {
+          "const": "semantic_v1"
+        },
+        "exclude": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "zero",
+              "none_text",
+              "dash",
+              "not_available"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 4,
+          "uniqueItems": true
+        }
+      }
+    },
+    "verify": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "published",
+        "source_group",
+        "published_group",
+        "group_mode",
+        "exclude_hidden"
+      ],
+      "properties": {
+        "published": {
+          "$ref": "#/$defs/area"
+        },
+        "source_group": {
+          "$ref": "#/$defs/column"
+        },
+        "published_group": {
+          "$ref": "#/$defs/column"
+        },
+        "group_mode": {
+          "enum": [
+            "exact",
+            "trim_confirmed"
+          ]
+        },
+        "exclude_hidden": {
+          "type": "boolean"
+        },
+        "count": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "published"
+          ],
+          "properties": {
+            "mode": {
+              "oneOf": [
+                {
+                  "const": "rows"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "distinct"
+                  ],
+                  "properties": {
+                    "distinct": {
+                      "$ref": "#/$defs/column"
+                    }
+                  }
+                }
+              ]
+            },
+            "published": {
+              "$ref": "#/$defs/column"
+            }
+          }
+        },
+        "money": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source",
+            "published",
+            "source_unit",
+            "published_unit"
+          ],
+          "properties": {
+            "source": {
+              "$ref": "#/$defs/column"
+            },
+            "published": {
+              "$ref": "#/$defs/column"
+            },
+            "source_unit": {
+              "enum": [
+                "yuan",
+                "fen"
+              ]
+            },
+            "published_unit": {
+              "enum": [
+                "yuan",
+                "fen"
+              ]
+            }
+          }
+        },
+        "total": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "row",
+            "mode"
+          ],
+          "properties": {
+            "row": {
+              "$ref": "#/$defs/row"
+            },
+            "mode": {
+              "enum": [
+                "global_distinct",
+                "group_sum"
+              ]
+            }
+          }
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "count"
+          ]
+        },
+        {
+          "required": [
+            "money"
+          ]
+        }
+      ]
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version"
+      ],
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "input_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 104857600
+        },
+        "entries": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "part_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 536870912
+        },
+        "expanded_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1073741824
+        },
+        "work_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483648
+        },
+        "xml_depth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 128
+        },
+        "text_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1048576
+        },
+        "match_candidates": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "event_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2097152
+        },
+        "xml_events": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32000000
+        },
+        "index_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 402653184
+        },
+        "timeout_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 120
+        }
+      }
+    }
+  }
+}

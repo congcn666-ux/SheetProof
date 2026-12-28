@@ -1,0 +1,67 @@
+{
+  "exporter": "Microsoft Excel 16.0 build 20625 (Windows)",
+  "source": "T12-FOURROWS",
+  "format": "xlsx (51), RemoveDocumentInformation(99)",
+  "samples": {
+    "hidden": {
+      "file": "m0-03-pivot-hidden.xlsx",
+      "sha256": "1de370b037e144adc2ed2c398438617e65db138815ad970a750a645fa896eaaa",
+      "options": "SaveData=true, source sheet hidden",
+      "parts": 17,
+      "missing_paths": 0,
+      "sheets": [
+        "hidden",
+        "visible"
+      ],
+      "extensions": [
+        10,
+        13
+      ],
+      "evidence": {
+        "cell": [
+          4,
+          2
+        ],
+        "record": [
+          4,
+          2
+        ]
+      },
+      "exit_code": 3
+    },
+    "deleted": {
+      "file": "m0-03-pivot-deleted.xlsx",
+      "sha256": "625f0fc26af17a294a7a6bfb81bc065f29c3cecc20a08f9f7b71fba5c6892cfa",
+      "options": "SaveData=true, source sheet deleted",
+      "parts": 16,
+      "missing_paths": 1,
+      "sheets": [
+        "visible"
+      ],
+      "extensions": [
+        9,
+        12
+      ],
+      "evidence": {
+        "record": [
+          4,
+          2
+        ]
+      },
+      "exit_code": 3
+    },
+    "values": {
+      "file": "m0-02-published.xlsx",
+      "sha256": "e5a8a68502334ea776841a3626e77fc0e0f1cdbddfc5148d56f22677c6cb4890",
+      "options": "new workbook, Value2 only, statistics off for this comparison",
+      "parts": 10,
+      "missing_paths": 0,
+      "sheets": [
+        "visible"
+      ],
+      "extensions": [],
+      "evidence": {},
+      "exit_code": 0
+    }
+  }
+}

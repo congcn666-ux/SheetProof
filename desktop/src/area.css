@@ -1,0 +1,52 @@
+.area {
+  display: grid;
+  grid-template-columns: minmax(300px, 37%) minmax(0, 1fr);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.area section { padding: 22px 24px; min-width: 0 }
+.area h2 { font-size: 17px; display: flex; align-items: center; gap: 10px }
+.area h2 svg, .confirmed svg { flex: none; color: var(--green) }
+.area h2 bdi { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.scope { border-right: 1px solid var(--line) }
+.scope form { display: flex; align-items: end; gap: 10px; flex-wrap: wrap }
+.scope label { display: block; flex: 1 1 160px; min-width: 0; margin-top: 16px; font-size: 14px; font-weight: 550 }
+input, select {
+  font: inherit;
+  font-weight: 400;
+  font-size: 15px;
+  color: inherit;
+  border: 1px solid #b5c6c1;
+  border-radius: 7px;
+  padding: 7px 10px;
+  background: white;
+  max-width: 100%;
+}
+.scope :is(input, select) { display: block; width: 100%; height: 40px; margin-top: 5px }
+.scope button, .back {
+  font-size: 14px;
+  background: white;
+  color: var(--green);
+  border-color: #a6c7bd;
+  min-height: 40px;
+}
+.scope :disabled { color: #647371; background: #f4f6f5; border-color: var(--line) }
+.area p { margin-top: 14px; font-size: 14px }
+.candidates { display: grid; gap: 3px; margin-top: 8px }
+.candidates button { font-size: 13px; justify-content: space-between; flex-wrap: wrap; min-height: 30px; padding: 5px 10px; border-color: transparent; background: #f2f7f5 }
+.candidates button[aria-pressed=true] { border-color: var(--green); background: #e5f6ee }
+.candidates span { color: var(--dim) }
+.column-list { overflow: auto; margin-top: 16px; max-height: 400px }
+.column-list table { width: 100%; text-align: left; font-size: 14px; border-spacing: 0 }
+.column-list :is(td, th) { padding: 11px 10px; border-bottom: 1px solid var(--line); white-space: nowrap }
+.column-list th { background: #f1f6f4; font-weight: 550; color: var(--dim); position: sticky; top: 0 }
+.column-list td:nth-child(2) { overflow-wrap: anywhere; white-space: normal; min-width: 75px }
+.column-list :is(td,th):last-child { text-align: right }
+.column-list td:first-child { color: var(--green); font-weight: 650 }
+.confirmed { display: flex; align-items: center; gap: 6px; color: var(--green) }
+@media (max-width: 810px) {
+  .area { grid-template-columns: minmax(0, 1fr) }
+  .scope { border-right: none; border-bottom: 1px solid var(--line) }
+  .area section { padding: 16px }
+}

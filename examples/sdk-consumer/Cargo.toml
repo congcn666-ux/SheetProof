@@ -1,0 +1,11 @@
+[workspace]
+
+[package]
+name = "sheetproof-sdk-consumer"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+sheetproof-core = { path = "../../crates/sheetproof-core" }
+serde_json = "1"

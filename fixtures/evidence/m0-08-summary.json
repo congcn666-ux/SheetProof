@@ -1,0 +1,10 @@
+{
+  "role": "published",
+  "execution": "partial",
+  "privacy": "confirmed",
+  "statistics": "not_requested",
+  "coverage": {"pivot_records": "checked", "extensions": "unsupported"},
+  "findings": [
+    {"rule": "PRIV-PIVOT", "caches": 1, "distinct_values": 2, "matching_records": 4}
+  ]
+}

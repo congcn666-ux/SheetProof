@@ -1,0 +1,149 @@
+:root {
+  font: 15px/1.6 'Noto Sans SC Variable', 'Microsoft YaHei UI', sans-serif;
+  color: #152f32;
+  background: #f6f8f7;
+  --green: #08775f;
+  --dim: #53656a;
+  --line: #d9e3e0;
+}
+* { box-sizing: border-box }
+body, h1, h2, p, ol { margin: 0 }
+#root { min-height: 100vh; display: flex; flex-direction: column }
+h1 { font-size: 30px; line-height: 1.4; letter-spacing: .02em }
+h2 { font-size: 21px; font-weight: 650 }
+p { color: var(--dim) }
+button, .brand, .local, .actions p, footer span, .steps li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+button {
+  justify-content: center;
+  font: inherit;
+  font-weight: 550;
+  color: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 8px 14px;
+}
+button:enabled { cursor: pointer }
+button:enabled:hover { background: #e8f3ef }
+:focus-visible { outline: 3px solid #185fbc; outline-offset: 3px }
+header, footer, .actions, .dialog-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+header, footer { background: white; padding: 0 clamp(14px, 4vw, 60px) }
+header { min-height: 64px; padding-block: 10px; flex-wrap: wrap; border-bottom: 1px solid var(--line) }
+.brand { margin-right: auto; gap: 10px; font-size: 23px; font-weight: 750; letter-spacing: -.04em }
+.local, .help, .settings-btn { font-size: 14px }
+.local { color: var(--green); font-weight: 500 }
+.help, .settings-btn { color: #3e5357 }
+.settings-btn { margin-right: -14px }
+.header-tools { display: inline-flex; align-items: center; gap: 6px }
+.settings-group { margin-top: 18px; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px }
+.settings-group legend { font-size: 14px; font-weight: 600; padding: 0 6px; color: #152f32 }
+.lang-options { display: grid; gap: 10px; margin-top: 6px }
+.lang-option { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; cursor: pointer; font-size: 14px; border: 1px solid transparent }
+.lang-option:hover { background: #f2f7f5 }
+.lang-option.active { background: #eaf5f1; border-color: #9ec8bb; color: #0c4d3e; font-weight: 600 }
+.settings-meta { margin-top: 12px; font-size: 13px; color: var(--dim) }
+main { width: min(920px, 90%); margin: 0 auto; flex: 1; padding: 32px 0 36px }
+.steps { display: flex; padding: 0; font-size: 14px; color: #5a6b70; font-weight: 500 }
+.steps li:not(:last-child) { flex: 1 }
+.steps li:not(:last-child)::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  margin: 0 clamp(8px, 2vw, 30px) 0 clamp(0px, 1.3vw, 22px);
+  background: #cddad6;
+}
+.steps span, .swap {
+  display: grid;
+  place-items: center;
+  border: 1px solid #cbd8d4;
+  border-radius: 50%;
+  background: white;
+}
+.steps span { width: 28px; height: 28px; font-size: 13px; font-weight: 650 }
+.steps [aria-current] { color: var(--green); font-weight: 650 }
+.steps [aria-current] span { color: white; background: var(--green); border-color: var(--green) }
+.intro { margin: clamp(24px, 5vh, 56px) 0 24px }
+.intro p { margin-top: 7px }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; position: relative }
+.file-area {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  background: white;
+  border: 1px dashed var(--edge);
+  border-radius: 15px;
+  padding: clamp(24px, 4vh, 44px) 22px;
+  text-align: center;
+  min-width: 0;
+}
+.source { --accent: var(--green); --edge: #89b5a8; --tint: #eff9f5 }
+.published { --accent: #325fa4; --edge: #98b1d3; --tint: #f1f6ff }
+.workbook { width: min(172px, 80%); margin-bottom: 12px }
+.file-area p { margin: 4px 0 24px; font-size: 14px }
+.choose { color: var(--accent); border-color: var(--edge); background: var(--tint); padding: 8px 21px }
+.choose:enabled:hover { background: var(--accent); color: white }
+.file-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center }
+.file-controls span, .clear { font-size: 14px; color: var(--dim) }
+.selected { border-style: solid }
+.selected .workbook { width: 142px }
+.filename { max-width: 100% }
+.filename bdi { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--accent); font-weight: 600 }
+.error { margin-top: 16px; color: #983416; background: #fff1e9; padding: 12px 16px; border-radius: 8px }
+button[aria-disabled=true] { cursor: wait; opacity: .65 }
+.swap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  color: #536b69;
+  box-shadow: 0 2px 5px #213a3310;
+}
+.actions { margin-top: 24px }
+.actions p { font-size: 14px }
+.actions p svg { color: var(--green); flex: none }
+.next { min-width: 132px; gap: 14px; color: white; background: var(--green); padding: 10px 20px }
+.next:enabled:hover { background: #055e4c }
+.next:disabled { color: #566765; background: #dfe6e4 }
+footer { padding-block: 11px; border-top: 1px solid var(--line); color: var(--dim); font-size: 13px }
+footer span::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #839391 }
+dialog {
+  color: inherit;
+  width: min(480px, 92%);
+  max-height: 90vh;
+  overflow: auto;
+  border-radius: 16px;
+  border: none;
+  padding: 28px;
+  box-shadow: 0 10px 50px #142f3226;
+}
+dialog::backdrop { background: #0a26295c }
+.dialog-title button { padding: 6px }
+dialog p { margin-top: 16px; line-height: 1.8 }
+@media (max-width: 680px) {
+  .local { display: none }
+  .steps li { flex-direction: column; width: 25%; font-size: 13px; gap: 4px }
+  .steps li:not(:last-child)::after { display: none }
+  main { padding-top: 20px }
+  .intro { margin: 22px 0 16px }
+  h1 { font-size: 25px }
+  .pair { grid-template-columns: 1fr; gap: 24px }
+  .swap svg { transform: rotate(90deg) }
+  .file-area { padding: 24px 14px }
+  .workbook, .selected .workbook { width: 105px; margin: 0 }
+  .file-area p { margin: 3px 0 12px }
+  .actions { flex-direction: column }
+  .next { width: 100% }
+  footer { flex-wrap: wrap; gap: 6px }
+}

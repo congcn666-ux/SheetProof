@@ -1,0 +1,64 @@
+# Local environment, credentials, and scratch workspaces
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.token
+*.local
+/.local/
+/.private/
+/scratch/
+/tmp/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+~$*
+
+# Keep local agent notes, prompts, and internal task trackers out of git
+AGENTS.md
+CLAUDE.md
+HANDOFF.md
+docs/tasks/
+*.prompt.md
+.claude/
+.codex/
+.cursor/
+.gemini/
+.agent/
+.agents/
+tools/gitstep.ps1
+Excel隐私核验引擎-项目构想.md
+SheetProof-产品需求与技术设计.md
+
+# Real workbooks and reports stay local; only vetted synthetic fixtures are tracked
+*.[xX][lL][sS]*
+*.[oO][dD][sS]
+*.[cC][sS][vV]
+*.zip
+*.log
+*.dmp
+*.report.json
+*.policy.json
+**/reports/
+**/artifacts/
+**/test-results/
+**/playwright-report/
+**/coverage/
+
+# Build and test caches (lockfiles remain tracked)
+target/
+/desktop/src-tauri/gen/
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+__pycache__/
+.venv/
+
+# Vetted synthetic fixtures (zero real data; see fixtures/LEDGER.md)
+!/fixtures/synthetic/
+!/fixtures/synthetic/*.xlsx

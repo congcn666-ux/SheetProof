@@ -1,0 +1,53 @@
+{
+  "id": "M0-05-CACHE-BOUNDARIES",
+  "design_ref": "设计 6.3 可手算的缓存样本",
+  "synthetic": true,
+  "origin": "手工构造，生成脚本 tools/fixtures/make_m0_05.py，不经办公软件",
+  "forbidden_values": ["S001", "S002", "S003"],
+  "samples": {
+    "m0-05-shared-cache.xlsx": {
+      "pivot_tables": 2,
+      "caches": 1,
+      "dictionary_forbidden": ["S001", "S002", "S003"],
+      "dictionary_only_forbidden": ["S003"],
+      "records": 3,
+      "records_referencing_forbidden": 3,
+      "distinct_forbidden_in_records": ["S001", "S002"],
+      "reference_counts": {"S001": 1, "S002": 2},
+      "direct_forbidden_occurrences": 0,
+      "missing_cells": 0,
+      "high_risk_expected": true,
+      "note": "两个展示位置共用一份缓存，只能计 1 个缓存。字典 3 个、记录 3 条、记录涉及 2 个学号"
+    },
+    "m0-05-mixed-cache.xlsx": {
+      "pivot_tables": 1,
+      "caches": 1,
+      "dictionary_forbidden": ["S001", "S002", "S003"],
+      "dictionary_only_forbidden": ["S003"],
+      "records": 3,
+      "records_referencing_forbidden": 3,
+      "distinct_forbidden_in_records": ["S001", "S002"],
+      "reference_counts": {"S001": 1, "S002": 2},
+      "direct_forbidden_occurrences": 1,
+      "direct_forbidden_values": ["S001"],
+      "missing_cells": 1,
+      "allowed_direct_values": ["无"],
+      "high_risk_expected": true,
+      "note": "备注字段有 1 个直接值 S001、1 个空位和 1 个允许值。直接值与字典引用是不同的证据路径"
+    },
+    "m0-05-allowed-only.xlsx": {
+      "pivot_tables": 1,
+      "caches": 1,
+      "dictionary_forbidden": [],
+      "dictionary_only_forbidden": [],
+      "records": 3,
+      "records_referencing_forbidden": 0,
+      "distinct_forbidden_in_records": [],
+      "reference_counts": {},
+      "direct_forbidden_occurrences": 0,
+      "missing_cells": 0,
+      "high_risk_expected": false,
+      "note": "有透视结构，但缓存只有学院字典与金额。结构存在本身不构成泄露，高风险为零"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+.modes, .mapping, .plan-summary {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+  margin: 20px 0;
+  padding: 16px 22px;
+  min-width: 0;
+}
+.modes { display: flex; gap: 12px 36px; flex-wrap: wrap }
+.modes legend, .mapping h2, .statistics > h2 { font-size: 17px; font-weight: 650 }
+.modes label, .tick { display: flex; align-items: center; gap: 9px; cursor: pointer }
+.modes input, .tick input { accent-color: var(--green); width: 17px; height: 17px; margin: 0 }
+.statistics > p { font-size: 14px; margin: 4px 0 16px }
+.mapping { padding-block: 20px 0; font-size: 14px }
+.mapping h2 { margin-bottom: 8px }
+.mapping > div { display: flex; gap: 14px 18px; flex-wrap: wrap; align-items: center; padding-block: 16px }
+.mapping > div + div { border-top: 1px solid var(--line) }
+.mapping label:not(.tick) { flex: 1 1 145px; min-width: 0 }
+.mapping :is(select, input:not([type=checkbox])) { display: block; margin-top: 5px; width: 100%; height: 40px }
+.mapping p { flex: 1 1 215px }
+.plan-summary { border-color: #a1c5b9; overflow-wrap: anywhere }
+.plan-summary p:first-child { color: #152f32; font-weight: 550 }
+.plan-summary p + p { margin-top: 8px }
+.template-bar {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+  margin: 16px 0;
+  padding: 14px 20px;
+}
+.template-actions { display: flex; gap: 12px; flex-wrap: wrap }
+.template-note { margin-top: 8px; font-size: 14px; color: #1d574c }
+.template-shifts, .template-conflicts {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #d49d35;
+  background: #fff9ec;
+  font-size: 14px;
+}
+.template-conflicts { border-color: #c94a4a; background: #fff4f4 }
+.template-shifts ul, .template-conflicts ul { margin: 8px 0 10px 18px }
+.template-bar dialog pre {
+  max-height: 220px;
+  overflow: auto;
+  padding: 12px;
+  border-radius: 8px;
+  background: #f5f7f7;
+  font-size: 12px;
+  margin-top: 10px;
+}
+.template-dialog-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+.statistics .actions button:first-child { margin-right: auto }
+@media(max-width: 680px) { .statistics .actions button { width: 100% } }

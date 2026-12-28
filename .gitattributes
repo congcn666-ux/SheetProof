@@ -1,0 +1,15 @@
+* text=auto
+*.md text eol=lf
+# 原始构想的引文使用 Markdown 行尾双空格换行
+Excel隐私核验引擎-项目构想.md whitespace=-blank-at-eol
+*.rs text eol=lf
+*.toml text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.xlsx binary
+*.zip binary
+*.png binary
+*.ico binary

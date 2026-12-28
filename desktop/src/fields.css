@@ -1,0 +1,26 @@
+.field-panel { background: white; border: 1px solid var(--line); border-radius: 14px; overflow: hidden }
+.field-heading, .field-summary, .field { padding: 16px 24px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap }
+.field-heading, .field-summary { justify-content: space-between; background: #f1f6f4; color: var(--dim); font-size: 14px }
+.field-heading h2 { font-size: 17px; color: #152f32 }
+.field-panel button { font-size: 14px; color: var(--green) }
+.field { border-top: 1px solid var(--line) }
+.field label { display: flex; gap: 10px; align-items: center; flex: 1 1 220px; font-weight: 550; cursor: pointer }
+.field bdi { overflow-wrap: anywhere }
+.field input { margin: 0; width: 17px; height: 17px; accent-color: var(--green); flex: none }
+.field small { background: #def1e8; color: #195d50; padding: 1px 6px; border-radius: 4px; white-space: nowrap }
+.field .letter { color: var(--dim); font-size: 14px; min-width: 20px; text-align: center }
+.field select { min-width: 120px }
+.field-panel :disabled { color: #687a79 }
+.field > span { color: var(--dim); font-size: 14px; min-width: 78px }
+.chosen { background: #f8fcf9 }
+.quality { flex-basis: 100%; padding-left: 27px; font-size: 14px }
+.quality strong, .risk { color: #983416; font-weight: 600 }
+.risk { text-decoration: underline; text-underline-offset: 2px }
+.quality strong { display: block; font-weight: 500; margin-top: 6px }
+.sample-values { white-space: pre-wrap; overflow-wrap: anywhere; background: #f1f6f4; margin-top: 16px; padding: 12px; border-radius: 6px }
+@media (max-width: 730px) {
+  .field label { flex-basis: 100% }
+  .field-heading, .field-summary, .field { padding: 14px; gap: 10px }
+  .field select { min-width: 92px }
+  .quality { padding: 0 }
+}

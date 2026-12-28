@@ -1,0 +1,49 @@
+{
+  "id": "M0-06-ABNORMAL",
+  "synthetic": true,
+  "origin": "手工构造，生成脚本 tools/fixtures/make_m0_06.py。基线只读，每个样本只改一个因素",
+  "baseline": {
+    "file": "m0-05-shared-cache.xlsx",
+    "sha256": "d5930983703b5e38e41a48082decd45e8e2af0e06f702e4d97d7bbdc2d689eb1"
+  },
+  "budget_probe": {"max_part_uncompressed_bytes": 1048576},
+  "samples": {
+    "m0-06-index-99.xlsx": {
+      "factor": "第 1 条记录的学号索引 1 改为 99，字典只有 3 项",
+      "changed_parts": ["xl/pivotCache/pivotCacheRecords1.xml"],
+      "added_parts": [],
+      "expected": "partial",
+      "expected_detail": "非法索引不能当作某个学号，已有证据仍有效。字典 3 个学号照常命中。记录覆盖不完整：3 条记录中 2 条可还原，1 条含非法索引。引用计数为 S001×1、S002×1，且标明至少。不得以退出 0 结束"
+    },
+    "m0-06-broken-link.xlsx": {
+      "factor": "缓存定义指向记录部件的关系 Id 改为不存在的 rId9",
+      "changed_parts": ["xl/pivotCache/pivotCacheDefinition1.xml"],
+      "added_parts": [],
+      "expected": "partial",
+      "expected_detail": "关系指向的记录缺失。仍扫描字典，仍报告字典中 3 个禁发学号。记录覆盖标为不完整，不能得出记录数或引用次数"
+    },
+    "m0-06-dup-entry.xlsx": {
+      "factor": "ZIP 目录里 pivotCacheRecords1.xml 出现两次，内容不同",
+      "changed_parts": [],
+      "added_parts": [],
+      "duplicate_entries": ["xl/pivotCache/pivotCacheRecords1.xml"],
+      "expected": "reject",
+      "expected_detail": "同名物理条目造成解释歧义，整个包拒绝。使用按名称合并条目的接口会看到不同于物理目录的内容，必须在物理枚举阶段发现"
+    },
+    "m0-06-renamed-parts.xlsx": {
+      "factor": "缓存定义和记录部件改名并同步更新内容类型与关系",
+      "changed_parts": ["[Content_Types].xml", "xl/_rels/workbook.xml.rels", "xl/pivotTables/_rels/pivotTable1.xml.rels", "xl/pivotTables/_rels/pivotTable2.xml.rels"],
+      "added_parts": ["xl/pivotCache/zz_definition_a.xml", "xl/pivotCache/zz_records_a.xml", "xl/pivotCache/_rels/zz_definition_a.xml.rels"],
+      "removed_parts": ["xl/pivotCache/pivotCacheDefinition1.xml", "xl/pivotCache/pivotCacheRecords1.xml", "xl/pivotCache/_rels/pivotCacheDefinition1.xml.rels"],
+      "expected": "semantic_unchanged",
+      "expected_detail": "结论与基线相同：2 个使用方、1 份缓存、字典 3 个学号、3 条记录涉及 2 个学号。解析不得依赖文件名中的数字"
+    },
+    "m0-06-oversize-part.xlsx": {
+      "factor": "增加一个未被引用的 3 MiB 自定义 XML 部件",
+      "changed_parts": [],
+      "added_parts": ["customXml/item1.xml"],
+      "expected": "budget_exceeded",
+      "expected_detail": "在单部件预算 1 MiB 下触发预算超限，指明受影响部件，不抽样、不给完整通过。在默认预算下（512 MiB）则应读完并把该部件登记为未被引用的自定义 XML"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+name: Bug Report / 问题反馈
+description: Report a bug using synthetic (non-real) workbooks only
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Privacy Notice / 隐私提醒**: Never attach or paste real personal data (real IDs, phone numbers, names, real workbooks, or local user paths). Use minimal synthetic fixtures only.
+  - type: textarea
+    id: description
+    attributes:
+      label: Description / 问题描述
+      placeholder: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal Synthetic Reproduction / 最小虚构复现步骤
+      placeholder: Exact CLI command or desktop steps, exit code, and synthetic fixture details.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment / 运行环境
+      placeholder: "e.g. Windows 11 x64, SheetProof 0.1.0, WebView2 159.x"
+    validations:
+      required: true

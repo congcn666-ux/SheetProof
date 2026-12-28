@@ -1,0 +1,17 @@
+name: Feature Request / 功能建议
+description: Suggest an enhancement or new detector
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem & Use Case / 使用场景与痛点
+      placeholder: Describe the spreadsheet privacy or reconciliation scenario you want solved.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution / 建议方案
+    validations:
+      required: false

@@ -1,0 +1,60 @@
+name: Synthetic checks
+
+on:
+  push:
+    branches: [main, 'feat/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    env:
+      RUSTUP_TOOLCHAIN: 1.97.1
+      PYTHONUTF8: '1'
+      CARGO_TERM_COLOR: never
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Install pinned tools
+        run: |
+          rustup toolchain install 1.97.1 --profile minimal --component rustfmt,clippy
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -m pip install --only-binary=:all: --no-deps -r tools/requirements-ci.txt
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cargo fetch --locked
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+      - name: Lint all targets
+        run: cargo clippy --workspace --all-targets --locked --offline -- -D warnings
+      - name: Test core and CLI
+        run: cargo test --workspace --locked --offline -- --include-ignored
+      - name: Build check command
+        run: cargo build --locked --offline -p sheetproof-cli
+      - name: Validate synthetic evidence and delivery decisions
+        run: |
+          python tools/verify_truth.py fixtures/truth/t12-four-rows.json
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tools/verify_cache_truth.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tools/verify_abnormal.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tools/verify_m0_summary.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tools/verify_policy_schema.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tools/verify_report_schema.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tools/verify_exporters.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tools/verify_delivery.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }

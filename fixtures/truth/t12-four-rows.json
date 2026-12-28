@@ -1,0 +1,25 @@
+{
+  "id": "T12-FOURROWS",
+  "design_ref": "设计 8.3 第二组四行小样本",
+  "synthetic": true,
+  "unit": "元",
+  "header_row": 1,
+  "columns": ["学院", "学号", "金额"],
+  "rows": [
+    {"sheet_row": 2, "college": "甲院", "student_id": "S001", "amount": "0.10"},
+    {"sheet_row": 3, "college": "甲院", "student_id": "S001", "amount": "0.20"},
+    {"sheet_row": 4, "college": "甲院", "student_id": "S002", "amount": "100.00"},
+    {"sheet_row": 5, "college": "乙院", "student_id": "S002", "amount": "50.00"}
+  ],
+  "expected": {
+    "groups": {
+      "甲院": {"rows": 3, "distinct_students": 2, "amount": "100.30"},
+      "乙院": {"rows": 1, "distinct_students": 1, "amount": "50.00"}
+    },
+    "sum_of_group_distinct": 3,
+    "global_distinct_students": 2,
+    "total_amount": "150.30",
+    "total_rows": 4
+  },
+  "derivation_note": "手算：甲院 3 行，S001 出现两次，去重后 S001、S002 共 2 人，金额 0.10+0.20+100.00=100.30。乙院 1 行 1 人 50.00。S002 同时属于甲院和乙院，所以组内人数之和为 3，全局去重为 2。总额 100.30+50.00=150.30。"
+}

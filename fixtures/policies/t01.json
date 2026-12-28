@@ -1,0 +1,88 @@
+{
+  "policy_version": 1,
+  "normalization_version": 1,
+  "source": {
+    "sheet_order": 1,
+    "sheet_id": 1,
+    "sheet_name": "获奖明细",
+    "state": "visible",
+    "header_row": 1,
+    "headers": [
+      {
+        "column": 1,
+        "title": "学院"
+      },
+      {
+        "column": 2,
+        "title": "学号"
+      },
+      {
+        "column": 3,
+        "title": "金额"
+      }
+    ],
+    "data": "A2:C5"
+  },
+  "prohibited": [
+    {
+      "column": 2,
+      "semantic": "identifier",
+      "matching": "semantic_v1",
+      "exclude": []
+    }
+  ],
+  "statistics": {
+    "verify": {
+      "published": {
+        "sheet_order": 1,
+        "sheet_id": 1,
+        "sheet_name": "公示",
+        "state": "visible",
+        "header_row": 1,
+        "headers": [
+          {
+            "column": 1,
+            "title": "院系"
+          },
+          {
+            "column": 2,
+            "title": "人数"
+          },
+          {
+            "column": 3,
+            "title": "发放金额"
+          }
+        ],
+        "data": "A2:C3"
+      },
+      "source_group": 1,
+      "published_group": 1,
+      "group_mode": "exact",
+      "exclude_hidden": false,
+      "count": {
+        "mode": {
+          "distinct": 2
+        },
+        "published": 2
+      },
+      "money": {
+        "source": 3,
+        "published": 3,
+        "source_unit": "yuan",
+        "published_unit": "yuan"
+      },
+      "total": {
+        "row": 4,
+        "mode": "global_distinct"
+      }
+    }
+  },
+  "automation": {
+    "require_statistics": true,
+    "privacy": "all_supported",
+    "report": "safe_summary",
+    "budget": {
+      "version": 1
+    }
+  }
+}

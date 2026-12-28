@@ -1,0 +1,801 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SheetProof safe summary v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "report_version",
+    "engine_version",
+    "policy_version",
+    "budget_version",
+    "run_id",
+    "exit_code",
+    "execution",
+    "privacy",
+    "statistics",
+    "coverage",
+    "decision",
+    "reasons",
+    "diagnostics",
+    "scope",
+    "findings"
+  ],
+  "properties": {
+    "report_version": {
+      "const": 1
+    },
+    "engine_version": {
+      "type": "string",
+      "pattern": "^[0-9]+[.][0-9]+[.][0-9]+$",
+      "maxLength": 32
+    },
+    "policy_version": {
+      "enum": [null, 1]
+    },
+    "budget_version": {
+      "enum": [null, 1]
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$",
+      "maxLength": 32
+    },
+    "exit_code": {
+      "enum": [0, 1, 2, 3, 4, 5]
+    },
+    "execution": {
+      "enum": ["complete", "partial", "failed", "cancelled"]
+    },
+    "privacy": {
+      "enum": ["matched", "suspected", "no_match", "unknown"]
+    },
+    "statistics": {
+      "enum": ["different", "equal", "incomplete", "not_requested"]
+    },
+    "coverage": {
+      "enum": ["checked", "partial", "unsupported", "read_failed", "not_applicable"]
+    },
+    "decision": {
+      "enum": ["retry", "fix", "review", "clear", "privacy_only"]
+    },
+    "reasons": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "cancelled",
+          "input_changed",
+          "failure",
+          "matched",
+          "suspected",
+          "unsupported",
+          "field_gap",
+          "cache_gap",
+          "part_gap",
+          "read_failure",
+          "difference",
+          "metric_gap",
+          "observation"
+        ]
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/diagnostic"
+      },
+      "minItems": 0,
+      "maxItems": 1
+    },
+    "scope": {},
+    "findings": {}
+  },
+  "allOf": [
+    {
+      "anyOf": [
+        {
+          "properties": {
+            "execution": {
+              "enum": ["complete", "partial"]
+            },
+            "coverage": {
+              "enum": ["checked", "partial", "unsupported", "read_failed"]
+            },
+            "scope": {
+              "$ref": "#/$defs/scope"
+            },
+            "findings": {
+              "$ref": "#/$defs/findings"
+            },
+            "policy_version": {
+              "const": 1
+            },
+            "budget_version": {
+              "const": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "execution": {
+              "enum": ["failed", "cancelled"]
+            },
+            "scope": {
+              "const": null
+            },
+            "findings": {
+              "const": null
+            },
+            "policy_version": {
+              "const": null
+            },
+            "budget_version": {
+              "const": null
+            },
+            "privacy": {
+              "const": "unknown"
+            },
+            "coverage": {
+              "const": "not_applicable"
+            },
+            "decision": {
+              "const": "retry"
+            },
+            "statistics": {
+              "const": "incomplete"
+            },
+            "diagnostics": {
+              "minItems": 1
+            },
+            "reasons": {
+              "minItems": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "exit_code": {
+              "const": 0
+            },
+            "execution": {
+              "const": "complete"
+            },
+            "privacy": {
+              "const": "no_match"
+            },
+            "coverage": {
+              "const": "checked"
+            },
+            "reasons": {
+              "const": []
+            },
+            "diagnostics": {
+              "const": []
+            },
+            "findings": {
+              "properties": {
+                "privacy": {
+                  "const": {
+                    "total": 0,
+                    "truncated": false,
+                    "items": []
+                  }
+                },
+                "statistics": {
+                  "const": {
+                    "total": 0,
+                    "truncated": false,
+                    "items": []
+                  }
+                },
+                "coverage": {
+                  "const": {
+                    "total": 0,
+                    "truncated": false,
+                    "items": []
+                  }
+                }
+              }
+            },
+            "decision": {
+              "const": "clear"
+            },
+            "statistics": {
+              "const": "equal"
+            }
+          }
+        },
+        {
+          "properties": {
+            "exit_code": {
+              "const": 0
+            },
+            "execution": {
+              "const": "complete"
+            },
+            "privacy": {
+              "const": "no_match"
+            },
+            "coverage": {
+              "const": "checked"
+            },
+            "reasons": {
+              "const": []
+            },
+            "diagnostics": {
+              "const": []
+            },
+            "findings": {
+              "properties": {
+                "privacy": {
+                  "const": {
+                    "total": 0,
+                    "truncated": false,
+                    "items": []
+                  }
+                },
+                "statistics": {
+                  "const": {
+                    "total": 0,
+                    "truncated": false,
+                    "items": []
+                  }
+                },
+                "coverage": {
+                  "const": {
+                    "total": 0,
+                    "truncated": false,
+                    "items": []
+                  }
+                }
+              }
+            },
+            "decision": {
+              "const": "privacy_only"
+            },
+            "statistics": {
+              "const": "not_requested"
+            }
+          }
+        },
+        {
+          "properties": {
+            "exit_code": {
+              "const": 1
+            },
+            "decision": {
+              "const": "fix"
+            },
+            "coverage": {
+              "enum": ["checked", "unsupported"]
+            }
+          },
+          "anyOf": [
+            {
+              "properties": {
+                "privacy": {
+                  "const": "matched"
+                }
+              }
+            },
+            {
+              "properties": {
+                "statistics": {
+                  "const": "different"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "properties": {
+            "exit_code": {
+              "const": 2
+            },
+            "execution": {
+              "const": "failed"
+            }
+          }
+        },
+        {
+          "properties": {
+            "exit_code": {
+              "const": 3
+            },
+            "decision": {
+              "const": "review"
+            },
+            "coverage": {
+              "enum": ["checked", "unsupported"]
+            }
+          }
+        },
+        {
+          "properties": {
+            "exit_code": {
+              "const": 4
+            },
+            "execution": {
+              "enum": ["failed", "partial"]
+            },
+            "decision": {
+              "enum": ["fix", "retry", "review"]
+            }
+          }
+        },
+        {
+          "properties": {
+            "exit_code": {
+              "const": 5
+            },
+            "execution": {
+              "const": "cancelled"
+            },
+            "reasons": {
+              "const": ["cancelled"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "$defs": {
+    "area": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sheet", "header_row", "first_row", "last_row", "first_column", "last_column", "columns"],
+      "properties": {
+        "sheet": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "header_row": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1048576
+        },
+        "first_row": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1048576
+        },
+        "last_row": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1048576
+        },
+        "first_column": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+        },
+        "last_column": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16384
+          },
+          "minItems": 1,
+          "maxItems": 16384,
+          "uniqueItems": true
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "published", "privacy_scope", "fields"],
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/area"
+        },
+        "published": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/area"
+            },
+            {
+              "const": null
+            }
+          ]
+        },
+        "privacy_scope": {
+          "const": "all_supported"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "column", "semantic"],
+            "properties": {
+              "id": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "column": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 16384
+              },
+              "semantic": {
+                "enum": ["text", "name", "identifier", "email", "phone"]
+              }
+            }
+          },
+          "minItems": 1,
+          "maxItems": 16384
+        }
+      }
+    },
+    "diagnostic": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["role", "code"],
+          "properties": {
+            "role": {
+              "enum": ["source", "published"]
+            },
+            "code": {
+              "enum": [
+                "read_failed",
+                "input_changed",
+                "same_file",
+                "same_content",
+                "non_local",
+                "needs_download",
+                "unsupported_path",
+                "input_too_large",
+                "unsupported_extension",
+                "compound_document",
+                "unknown_container",
+                "invalid_zip",
+                "unsupported_zip",
+                "encrypted_entry",
+                "unsupported_compression",
+                "too_many_entries",
+                "duplicate_part",
+                "invalid_part_name",
+                "index_budget",
+                "part_limit",
+                "expanded_limit",
+                "work_limit",
+                "unread_tail",
+                "xml_depth",
+                "event_limit",
+                "text_limit",
+                "candidate_limit",
+                "invalid_xml",
+                "invalid_content_types",
+                "missing_root",
+                "missing_workbook",
+                "workbook_type",
+                "strict_workbook",
+                "macro_workbook",
+                "invalid_relationship",
+                "invalid_sheet",
+                "invalid_header",
+                "invalid_field",
+                "invalid_selection",
+                "empty_selection",
+                "binding_changed",
+                "coordinate_conflict",
+                "invalid_cell",
+                "invalid_merge",
+                "unsupported_cell",
+                "unsupported_formula",
+                "invalid_styles",
+                "missing_strings",
+                "invalid_strings",
+                "invalid_string_index",
+                "string_out_of_range",
+                "dtd_forbidden",
+                "cancelled",
+                "timeout"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["role", "code"],
+          "properties": {
+            "role": {
+              "const": "policy"
+            },
+            "code": {
+              "enum": [
+                "unreadable",
+                "input_changed",
+                "too_large",
+                "malformed",
+                "version",
+                "selection",
+                "invalid_field",
+                "statistics_required",
+                "invalid_statistics",
+                "invalid_budget"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "cell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sheet", "row", "column"],
+      "properties": {
+        "sheet": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "const": null
+            }
+          ]
+        },
+        "row": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1048576
+        },
+        "column": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["part", "unit", "positions", "distinct", "lower_bound", "cells", "truncated"],
+      "properties": {
+        "part": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "unit": {
+          "enum": ["cell", "unused_string", "unknown_string", "dictionary_item", "record", "text"]
+        },
+        "positions": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "distinct": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lower_bound": {
+          "type": "boolean"
+        },
+        "cells": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/cell"
+          },
+          "minItems": 0,
+          "maxItems": 20
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      }
+    },
+    "match": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rule", "field", "location", "evidence"],
+      "properties": {
+        "rule": {
+          "enum": ["PRIV-CELL", "PRIV-SST", "PRIV-PIVOT", "PRIV-TEXT", "REVIEW-VALUE"]
+        },
+        "field": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "location": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "stat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rule", "location", "group", "metric", "kind", "count"],
+      "properties": {
+        "rule": {
+          "enum": ["STAT-COUNT", "STAT-SUM", "STAT-GROUP", "STAT-TOTAL", "COVER-READ"]
+        },
+        "location": {
+          "enum": ["group", "group_sums", "declared", "internal", "source_rows", "published_rows"]
+        },
+        "group": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "const": null
+            }
+          ]
+        },
+        "metric": {
+          "enum": ["rows", "people", "amount", "row", "group"]
+        },
+        "kind": {
+          "enum": [
+            "different",
+            "observation",
+            "unknown",
+            "missing_group",
+            "merged_group",
+            "pivot_group",
+            "invalid_group",
+            "formula_group",
+            "unexpected_total",
+            "missing_total",
+            "invalid_total",
+            "unresolved",
+            "paired",
+            "missing",
+            "extra",
+            "duplicate"
+          ]
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "gap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rule", "part", "field", "object"],
+      "properties": {
+        "rule": {
+          "enum": ["COVER-READ", "COVER-OBJECT"]
+        },
+        "part": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "const": null
+            }
+          ]
+        },
+        "field": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "const": null
+            }
+          ]
+        },
+        "object": {
+          "enum": [
+            "image",
+            "drawing",
+            "chart",
+            "threaded_comment",
+            "person",
+            "connection",
+            "external_link",
+            "model",
+            "embedding",
+            "custom_xml",
+            "extension",
+            "unknown",
+            null
+          ]
+        }
+      }
+    },
+    "findings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["privacy", "statistics", "coverage"],
+      "properties": {
+        "privacy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["total", "truncated", "items"],
+          "properties": {
+            "total": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "truncated": {
+              "type": "boolean"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/match"
+              },
+              "minItems": 0,
+              "maxItems": 50
+            }
+          }
+        },
+        "statistics": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["total", "truncated", "items"],
+          "properties": {
+            "total": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "truncated": {
+              "type": "boolean"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/stat"
+              },
+              "minItems": 0,
+              "maxItems": 50
+            }
+          }
+        },
+        "coverage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["total", "truncated", "items"],
+          "properties": {
+            "total": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "truncated": {
+              "type": "boolean"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/gap"
+              },
+              "minItems": 0,
+              "maxItems": 50
+            }
+          }
+        }
+      }
+    }
+  }
+}
